@@ -1,0 +1,5 @@
+secret.key
+score.dat
+__pycache__/
+*.py[cod]
+.pytest_cache/

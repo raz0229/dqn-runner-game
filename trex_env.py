@@ -49,9 +49,10 @@ class TRexEnv:
             obstacle_choice = random.choices(["cactus", "pterodactyl", "gap"], weights=[0.4, 0.3, 0.3])[0]
             self.obstacles.append(Obstacle(obstacle_choice, self.score))
 
-        # Check collisions and update obstacles
+        # Check collisions and update obstacles.
+        # Copy the list so removing a passed obstacle does not skip the next one.
         self.trex.falling = False
-        for obstacle in self.obstacles:
+        for obstacle in list(self.obstacles):
             obstacle.update()
 
             if obstacle.kind == "gap" and self.trex.on_ground and self.trex.get_rect().colliderect(obstacle.get_rect()):

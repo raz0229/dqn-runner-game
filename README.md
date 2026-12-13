@@ -21,18 +21,18 @@ This project is a PyGame-based clone of the Chrome T-Rex Runner game, augmented 
 
 ## 🧠 Project Structure
 
-├── assets/ # Game sprites (T-Rex, obstacles, background, etc.)
-├── trex_game.py # Core PyGame-based game implementation
-├── trex_env.py # OpenAI Gym-style environment wrapper
-├── dqn_agent.py # DQN agent with replay memory and training logic
-├── train_dqn.py # Training loop for the DQN agent
-├── play_trained_model.py # Visualize agent playing the game
-├── dqn_trex_model.pth # (Optional) Saved model checkpoint
-└── README.md # This file
-
-yaml
-Copy
-Edit
+```text
+├── assets/                  # Game sprites
+├── game.py                  # Core PyGame game
+├── trex_env.py              # Environment wrapper
+├── dqn_agent.py             # DQN agent, replay memory, and training step
+├── train_dqn.py             # Training loop
+├── play_trained_model.py    # Watch a saved agent
+├── score_manager.py         # Encrypted high score
+├── tests/                   # Agent tests, no game window
+├── requirements.txt
+└── README.md
+```
 
 ---
 
@@ -46,42 +46,45 @@ Edit
 ### Install Dependencies
 
 ```bash
-pip install pygame torch numpy
-🎮 Play the Game Manually
-bash
-Copy
-Edit
-python trex_game.py
+pip install -r requirements.txt
+```
+
+## 🎮 Play the Game Manually
+
+```bash
+python game.py
+```
+
 Controls
-W: Jump
 
-S: Duck
+- W: Jump
+- S: Duck
+- A: Move platform left (gap)
+- D: Move platform right (gap)
+- R: Restart after game over
 
-A: Move platform left (gap)
+## 🤖 Train the RL Agent
 
-D: Move platform right (gap)
-
-R: Restart after game over
-
-🤖 Train the RL Agent
-bash
-Copy
-Edit
+```bash
 python train_dqn.py
+```
+
 The agent learns over multiple episodes using Q-Learning.
 
 The model will be saved to dqn_trex_model.pth.
 
-👀 Watch the Trained Agent Play
+## 👀 Watch the Trained Agent Play
+
 Make sure dqn_trex_model.pth exists (from training) and run:
 
-bash
-Copy
-Edit
+```bash
 python play_trained_model.py
+```
+
 You can also add a time.sleep(0.015) in the loop for slower playback.
 
-🧠 How It Works
+## 🧠 How It Works
+
 trex_env.py: Converts the PyGame loop into a Gym-style environment with states, actions, rewards.
 
 dqn_agent.py: A PyTorch-based Deep Q-Network with experience replay and target network.
@@ -90,7 +93,8 @@ train_dqn.py: The main training loop that interacts with the environment, trains
 
 play_trained_model.py: Loads the saved model and plays the game in real-time.
 
-🛠️ Future Enhancements
+## 🛠️ Future Enhancements
+
 Add convolutional neural network for visual input
 
 Support frame stacking for better temporal understanding
@@ -101,14 +105,12 @@ Integrate with OpenAI Gym API fully for external RL libraries
 
 Hyperparameter tuning via Optuna or Ray Tune
 
-📜 License
+## 📜 License
+
 MIT License
 
-🙌 Acknowledgements
+## 🙌 Acknowledgements
+
 Chrome Dino Game inspiration
 
 PyTorch, NumPy, PyGame
-
-vbnet
-Copy
-Edit

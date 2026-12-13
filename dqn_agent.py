@@ -92,15 +92,13 @@ class DQNAgent:
         dones = torch.FloatTensor(dones).unsqueeze(1).to(self.device)
 
         q_values = self.policy_net(states).gather(1, actions)
-        next_q = self.target_net(next_states).max(1)[0].unsqueeze(1)
-        target_q = rewards + self.gamma * next_q * (1 - dones)
+        # Target values are labels. Keep them out of the loss graph.
+        with torch.no_grad():
+            next_q = self.target_net(next_states).max(1)[0].unsqueeze(1)
+            target_q = rewards + self.gamma * next_q * (1 - dones)
 
         loss = nn.MSELoss()(q_values, target_q)
 
         self.optimizer.zero_grad()
         loss.backward()
         self.optimizer.step()
-
-        # Decay exploration
-        if self.epsilon > self.epsilon_min:
-            self.epsilon *= self.epsilon_decay
